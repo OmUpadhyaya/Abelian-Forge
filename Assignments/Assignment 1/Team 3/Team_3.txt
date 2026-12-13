@@ -1,0 +1,79 @@
+a = int
+b = int
+
+
+def divide(a, b):
+    if a < 0 and b > 0:
+        q = -(abs(a)//b + 1)
+        r = a - b*q
+        return q, r
+    elif a > 0 and b > 0:
+        q = a // b
+        r = a - b*q
+        return q, r
+    elif a < 0 and b < 0:
+        q = abs(a)//abs(b)+1
+        r = a-b*q
+        return q, r
+    elif a > 0 and b < 0:
+        q = -(a//abs(b))
+        r = a - b*q
+        return q, r
+    elif a == 0:
+        return 0, 0
+    elif b == 0:
+        raise ValueError('Division by zero is not defined')
+
+
+def euclid_gcd(a, b):
+    a = abs(a)
+    b = abs(b)
+    if a < b:
+        a, b = b, a
+
+    steps = 0
+    while b != 0:
+        q, r = divide(a, b)
+        a, b = b, r
+        steps = steps+1
+    return a, steps
+    if a == 0 and b == 0:
+        raise ValueError('GCD is not defined for both numbers being zero')
+
+    print(euclid_gcd(a, b))
+
+
+def euclid_algorithm(a, b):
+    a = abs(a)
+    b = abs(b)
+    if a < b:
+        a, b = b, a
+    while b != 0:
+        q, r = divide(a, b)
+        print(f"{a} = {b} * {q} + {r}")
+        a, b = b, r
+
+ # c import numpy as np
+# cdef lcm(a, b):
+ # c   return (abs(a) * abs(b)) // gcd(a, b)
+ # c   print(lcm(a, b))
+
+
+# print(euclid_algorithm(1071, 462))
+# print(euclid_algorithm(987, 610))  # 14STEPS
+
+
+def ext_euclid(a, b):
+    a = abs(a)
+    b = abs(b)
+    if a < b:
+        a, b = b, a
+    x0, x1, y0, y1 = 1, 0, 0, 1
+    while b != 0:
+        q, r = divide(a, b)
+        a, b = b, r
+        x0, x1 = x1, x0 - q * x1
+        y0, y1 = y1, y0 - q * y1
+    return a, x0, y0
+
+ext_euclid(1071, 462)
